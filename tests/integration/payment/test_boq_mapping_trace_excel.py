@@ -21,8 +21,15 @@ def test_all_trace_modes_recalculate(tmp_path):
         if case=='invalid_activity':w['Activity Mapping']['B2']='INVALID ACTIVITY'
         w.calculation.calcMode='auto';w.save(incoming/f'{case}.xlsx');w.close()
     command=[office,'-env:UserInstallation='+ (tmp_path/'profile').as_uri(),'--headless','--convert-to','xlsx','--outdir',str(out)]
-    result=subprocess.run(command+[str(incoming/f'{case}.xlsx') for case in cases],capture_output=True,text=True,timeout=180)
-    assert result.returncode==0,result.stdout+result.stderr
+    # LibreOffice converts these six workbooks sequentially in one process.
+    # Budget each conversion and keep diagnostics independent of child pipe handles.
+    log = tmp_path / 'office.log'
+    with log.open('w', encoding='utf-8') as stream:
+        result = subprocess.run(
+            command + [str(incoming / f'{case}.xlsx') for case in cases],
+            stdout=stream, stderr=subprocess.STDOUT, timeout=60 * len(cases),
+        )
+    assert result.returncode == 0, log.read_text(encoding='utf-8', errors='replace')
     for case in cases:
         w=load_workbook(out/f'{case}.xlsx',data_only=True)
         name='Activity Mapping' if case in ('reverse','unmapped','invalid_activity') else 'BOQ Mapping'

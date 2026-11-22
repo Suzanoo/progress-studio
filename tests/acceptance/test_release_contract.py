@@ -130,8 +130,9 @@ class Ms7ReleaseTests(unittest.TestCase):
         roadmap = (ROOT / "docs/ROADMAP.md").read_text(encoding="utf-8")
         workflow = (ROOT / "docs/USER_WORKFLOW.md").read_text(encoding="utf-8")
 
-        self.assertIn("Product flow", readme)
-        self.assertIn("main", readme)
+        self.assertIn("## Workflow", readme)
+        for action in ("Create", "Update", "Report"):
+            self.assertIn(f"**{action}:**", readme)
         self.assertIn("Ownership matrix", architecture)
         self.assertIn("MS-3 Planning Overview / Mini Gantt", roadmap)
         self.assertIn("Rebuild", workflow)

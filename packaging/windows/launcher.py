@@ -13,11 +13,17 @@ from importlib import resources
 
 def _resource_smoke() -> None:
     """Fail fast when essential runtime resources are missing from the bundle."""
+    from docx import Document
+    from io import BytesIO
+
     import openpyxl  # noqa: F401
     from PIL import Image  # noqa: F401
 
     from progress_studio.entrypoints import desktop_main  # noqa: F401
     from progress_studio.presentation.gui.app import ProgressStudioDesktopApp  # noqa: F401
+
+    # New Word reports require the bundled python-docx default template.
+    Document().save(BytesIO())
 
     required = (
         "config/theme.json",

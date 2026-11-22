@@ -15,7 +15,8 @@ CHECKLIST = ROOT / "packaging" / "windows" / "WIN3_CHECKLIST.md"
 @pytest.mark.release
 def test_win3_installer_wraps_portable_payload_without_core_changes() -> None:
     text = ISS.read_text(encoding="utf-8")
-    assert 'Source: "..\\..\\dist\\ProgressStudio\\*"' in text
+    assert '#define PortablePayload "..\\..\\dist\\ProgressStudio"' in text
+    assert 'Source: "{#PortablePayload}\\*"' in text
     assert 'DefaultDirName={autopf}\\Progress Studio' in text
     assert "PrivilegesRequired=lowest" in text
     assert 'Filename: "{app}\\{#MyAppExeName}"' in text
@@ -69,7 +70,7 @@ def test_win31_powershell_validator_does_not_use_stale_last_exit_code() -> None:
     text = BUILD.read_text(encoding="utf-8")
     validator_call = '& "$RepoRoot\\scripts\\validate-windows-portable.ps1" -PortableFolder $PortableFolder'
     assert validator_call in text
-    tail = text.split(validator_call, 1)[1].split("# The .iss", 1)[0]
+    tail = text.split(validator_call, 1)[1].split("if (-not $InnoCompiler)", 1)[0]
     assert "$LASTEXITCODE" not in tail
     assert 'if (-not $?)' in tail
 

@@ -15,7 +15,7 @@ CHECKLIST = ROOT / "packaging" / "windows" / "WIN2_CHECKLIST.md"
 def test_win2_validation_harness_is_repository_independent() -> None:
     text = SCRIPT.read_text(encoding="utf-8")
 
-    assert "Copy-Item -Path $PortableFolder -Destination $RunRoot -Recurse" in text
+    assert "Copy-Item -LiteralPath $PortableFolder -Destination $RunRoot -Recurse" in text
     assert '"--win1-smoke"' in text
     assert 'Remove-Item "Env:$Name"' in text
     assert 'VIRTUAL_ENV' in text

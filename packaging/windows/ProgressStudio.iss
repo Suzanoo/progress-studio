@@ -6,6 +6,10 @@
 #define MyAppExeName "ProgressStudio.exe"
 #define MyAppIcon "..\..\progress_studio\assets\brand\progress_studio.ico"
 
+#ifndef PortablePayload
+#define PortablePayload "..\..\dist\ProgressStudio"
+#endif
+
 [Setup]
 AppId={{8D34D0D6-17C4-4A6B-B1E6-0CE8E445D81B}
 AppName={#MyAppName}
@@ -27,14 +31,14 @@ UninstallDisplayIcon={app}\{#MyAppExeName}
 SetupLogging=yes
 
 [Files]
-Source: "..\..\dist\ProgressStudio\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PortablePayload}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\Progress Studio"; Filename: "{app}\{#MyAppExeName}"
 Name: "{autodesktop}\Progress Studio"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Tasks]
-Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription: "Additional shortcuts:"; Flags: unchecked
+Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription: "Additional shortcuts:"
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Launch Progress Studio"; Flags: nowait postinstall skipifsilent

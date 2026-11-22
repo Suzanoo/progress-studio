@@ -17,7 +17,15 @@ $BuildPython = Join-Path $BuildVenv "Scripts\python.exe"
 
 Write-Host "== Progress Studio WIN-1 portable build =="
 Write-Host "Bootstrap Python: $Python"
-& $Python -c "import sys; print(sys.executable); print(sys.version)"
+$CheckInterpreter = @'
+import sys
+import sysconfig
+
+print(sys.executable, sys.version)
+if sys.version_info < (3, 11) or sysconfig.get_platform() != "win-amd64":
+    sys.exit("Use x64 Windows Python 3.11 or newer for the release test suite.")
+'@
+$CheckInterpreter | & $Python '-'
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 if (Test-Path $BuildVenv) {

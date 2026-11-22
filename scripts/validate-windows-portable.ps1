@@ -14,18 +14,23 @@ if (-not $IsWindows -and $env:OS -ne "Windows_NT") {
 if ([string]::IsNullOrWhiteSpace($PortableFolder)) {
     $PortableFolder = Join-Path $RepoRoot "dist\ProgressStudio"
 }
-$PortableFolder = (Resolve-Path $PortableFolder).Path
+$PortableFolder = (Resolve-Path -LiteralPath $PortableFolder).Path
 $SourceExe = Join-Path $PortableFolder "ProgressStudio.exe"
-if (-not (Test-Path $SourceExe -PathType Leaf)) {
+if (-not (Test-Path -LiteralPath $SourceExe -PathType Leaf)) {
     throw "ProgressStudio.exe was not found in portable folder: $PortableFolder"
 }
 
 if ([string]::IsNullOrWhiteSpace($WorkRoot)) {
     $WorkRoot = Join-Path $env:TEMP "ProgressStudio-WIN2"
 }
+$WorkRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($WorkRoot)
+$PayloadPrefix = $PortableFolder.TrimEnd('\') + '\'
+if (($WorkRoot.TrimEnd('\') + '\').StartsWith($PayloadPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+    throw "Validation workspace must be outside the portable payload."
+}
 New-Item -ItemType Directory -Path $WorkRoot -Force | Out-Null
 
-$Stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+$Stamp = "{0}-{1}" -f (Get-Date -Format "yyyyMMdd-HHmmss"), [guid]::NewGuid()
 $RunRoot = Join-Path $WorkRoot "portable-$Stamp"
 $ReportPath = Join-Path $WorkRoot "WIN2-$Stamp.txt"
 
@@ -34,7 +39,7 @@ Write-Host "Source portable folder: $PortableFolder"
 Write-Host "Isolated run folder:    $RunRoot"
 Write-Host ""
 Write-Host "Copying portable bundle away from the source repository..."
-Copy-Item -Path $PortableFolder -Destination $RunRoot -Recurse
+Copy-Item -LiteralPath $PortableFolder -Destination $RunRoot -Recurse
 
 $RunExe = Join-Path $RunRoot "ProgressStudio.exe"
 if (-not (Test-Path $RunExe -PathType Leaf)) {
@@ -76,9 +81,14 @@ try {
         -FilePath $RunExe `
         -ArgumentList "--win1-smoke" `
         -WorkingDirectory $RunRoot `
-        -Wait `
         -PassThru
 
+    # Keep the native handle available for ExitCode under Windows PowerShell 5.1.
+    $null = $Process.Handle
+    if (-not $Process.WaitForExit(60000)) {
+        $Process.Kill()
+        throw "Portable executable isolation probe timed out."
+    }
     if ($Process.ExitCode -ne 0) {
         throw "Portable executable isolation probe failed with exit code $($Process.ExitCode)."
     }

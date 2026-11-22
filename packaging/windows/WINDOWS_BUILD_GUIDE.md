@@ -2,6 +2,8 @@
 
 This guide is the operator-facing, end-to-end procedure for producing and validating a Windows release build of Progress Studio.
 
+For WIN-REL-1 use the [baseline-specific build and acceptance procedure](WIN_REL_1.md).
+
 The packaging pipeline is:
 
 ```text
@@ -32,7 +34,7 @@ Build on Windows.
 Required:
 
 - Git
-- Python compatible with the project (`>=3.10`)
+- x64 Windows Python 3.11+ with Tk (3.12 recommended for this build); the release tests use `tomllib`
 - the repository cloned locally
 - Inno Setup 6 for WIN-3 installer packaging
 - Microsoft Excel for the final workbook visual/manual acceptance

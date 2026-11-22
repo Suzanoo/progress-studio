@@ -15,10 +15,16 @@ if (-not $IsWindows -and $env:OS -ne "Windows_NT") {
 if (-not $PortableFolder) {
     $PortableFolder = Join-Path $RepoRoot "dist\ProgressStudio"
 }
-$PortableFolder = (Resolve-Path $PortableFolder).Path
+$PortableFolder = (Resolve-Path -LiteralPath $PortableFolder).Path
 $Exe = Join-Path $PortableFolder "ProgressStudio.exe"
-if (-not (Test-Path $Exe -PathType Leaf)) {
+if (-not (Test-Path -LiteralPath $Exe -PathType Leaf)) {
     throw "Known-good portable executable not found: $Exe"
+}
+
+$InstallerOut = Join-Path $RepoRoot "dist\installer"
+$PayloadPrefix = $PortableFolder.TrimEnd('\') + '\'
+if (($InstallerOut + '\').StartsWith($PayloadPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+    throw "Installer output cannot be placed inside its source payload."
 }
 
 Write-Host "== Progress Studio WIN-3 installer build =="
@@ -32,38 +38,37 @@ if (-not $SkipPortableProbe) {
     }
 }
 
-# The .iss intentionally points to dist\ProgressStudio. If the caller supplies
-# another known-good payload, stage a clean copy there before compiling.
-$ExpectedPortable = Join-Path $RepoRoot "dist\ProgressStudio"
-if ([IO.Path]::GetFullPath($PortableFolder) -ne [IO.Path]::GetFullPath($ExpectedPortable)) {
-    Write-Host "Staging known-good portable payload into dist\ProgressStudio..."
-    Remove-Item $ExpectedPortable -Recurse -Force -ErrorAction SilentlyContinue
-    New-Item -ItemType Directory -Path (Split-Path -Parent $ExpectedPortable) -Force | Out-Null
-    Copy-Item -Path $PortableFolder -Destination $ExpectedPortable -Recurse
-}
-
 if (-not $InnoCompiler) {
     $Candidates = @(
         "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe",
-        "$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe",
+        "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
         "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
     )
-    $InnoCompiler = $Candidates | Where-Object { $_ -and (Test-Path $_ -PathType Leaf) } | Select-Object -First 1
+    $InnoCompiler = $Candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1
 }
-if (-not $InnoCompiler -or -not (Test-Path $InnoCompiler -PathType Leaf)) {
+if (-not $InnoCompiler -or -not (Test-Path -LiteralPath $InnoCompiler -PathType Leaf)) {
     throw "Inno Setup 6 compiler (ISCC.exe) was not found. Install Inno Setup 6, then rerun or pass -InnoCompiler."
 }
 
-$InstallerOut = Join-Path $RepoRoot "dist\installer"
-Remove-Item $InstallerOut -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Path $InstallerOut -Force | Out-Null
+$CompileDir = Join-Path $InstallerOut ([guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $CompileDir | Out-Null
+try {
+    Write-Host "Compiling installer..."
+    & $InnoCompiler "/DPortablePayload=$PortableFolder" "/O$CompileDir" "$RepoRoot\packaging\windows\ProgressStudio.iss"
+    if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with exit code $LASTEXITCODE." }
 
-Write-Host "Compiling installer..."
-& $InnoCompiler "$RepoRoot\packaging\windows\ProgressStudio.iss"
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-$Installer = Get-ChildItem $InstallerOut -Filter "ProgressStudio-Setup-*.exe" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-if (-not $Installer) { throw "Installer output was not created in $InstallerOut" }
+    $Outputs = @(Get-ChildItem -LiteralPath $CompileDir -File -Filter "ProgressStudio-Setup-*.exe")
+    if ($Outputs.Count -ne 1 -or $Outputs[0].Length -eq 0) {
+        throw "Expected one non-empty installer in $CompileDir."
+    }
+    $InstallerPath = Join-Path $InstallerOut $Outputs[0].Name
+    Move-Item -LiteralPath $Outputs[0].FullName -Destination $InstallerPath -Force
+    $Installer = Get-Item -LiteralPath $InstallerPath
+}
+finally {
+    Remove-Item -LiteralPath $CompileDir -Recurse -Force
+}
 
 $Hash = (Get-FileHash $Installer.FullName -Algorithm SHA256).Hash
 Write-Host ""

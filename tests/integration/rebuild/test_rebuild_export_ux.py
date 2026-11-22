@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+from progress_studio.presentation.gui.app import ProgressStudioDesktopApp
 
 from tests._paths import REPO_ROOT
 
@@ -26,16 +30,16 @@ def test_lw0_mapping_export_is_owned_by_mapping_workspace_only() -> None:
     assert "Export Mapped Workbook" not in create_block
     assert "text=tr('Go to Mapping')" in create_block
 
-    command_start = source.index("    def _build_command_bar")
-    command_end = source.index("    def _new_workspace", command_start)
-    command_block = source[command_start:command_end]
-    assert "Export Mapped Workbook" in command_block
-    assert 'self._defer_mapping("export_workbook")' in command_block
-
-    show_start = source.index("    def _show_workspace")
-    show_end = source.index("    def _defer_mapping", show_start)
-    show_block = source[show_start:show_end]
-    assert 'key == "mapping"' in show_block
+    assert "self.mapping_menu.add_command(label=tr('ux2.export'), command=self._defer_mapping('export_workbook'))" in source
+    mapping = SimpleNamespace(winfo_children=lambda: [], export_workbook=Mock())
+    app = SimpleNamespace(current_workspace="import", amount_mapping=mapping, _show_workspace=Mock())
+    export = ProgressStudioDesktopApp._defer_mapping(app, "export_workbook")
+    export()
+    app._show_workspace.assert_called_once_with("mapping")
+    mapping.export_workbook.assert_not_called()
+    app.current_workspace = "mapping"
+    export()
+    mapping.export_workbook.assert_called_once_with()
 
 
 def test_lw0_rebuild_ui_separates_output_mode_from_scope() -> None:
