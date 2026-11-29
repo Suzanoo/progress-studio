@@ -18,7 +18,7 @@ The script re-runs the WIN-2 isolation probe before packaging unless
 
 ## Install acceptance
 
-Run `dist\installer\ProgressStudio-Setup-2.3.0.exe`.
+Run `dist\installer\ProgressStudio-Setup-2.3.1.exe`.
 
 Verify:
 

@@ -1,6 +1,6 @@
 # Build the Windows Installer
 
-This is the repeatable Windows release procedure for Progress Studio 2.3.0.
+This is the repeatable Windows release procedure for Progress Studio 2.3.1.
 
 The installer is a wrapper around a **known-good portable build**. Do not build
 an installer from an unvalidated portable folder.
@@ -110,7 +110,7 @@ Expected output:
 ```text
 dist\
 └─ installer\
-   └─ ProgressStudio-Setup-2.3.0.exe
+   └─ ProgressStudio-Setup-2.3.1.exe
 ```
 
 ## 6. Install / uninstall acceptance

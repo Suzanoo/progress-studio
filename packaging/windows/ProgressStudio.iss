@@ -1,7 +1,7 @@
 ; Progress Studio WIN-3 installer
 ; Wraps the known-good WIN-1/WIN-2 one-folder payload. It does not alter app behavior.
 #define MyAppName "Progress Studio"
-#define MyAppVersion "2.3.0"
+#define MyAppVersion "2.3.1"
 #define MyAppPublisher "Suzanoo"
 #define MyAppExeName "ProgressStudio.exe"
 #define MyAppIcon "..\..\progress_studio\assets\brand\progress_studio.ico"

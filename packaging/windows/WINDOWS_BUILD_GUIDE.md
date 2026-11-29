@@ -282,7 +282,7 @@ WIN-3 BUILD PASS
 Expected installer:
 
 ```text
-dist\installer\ProgressStudio-Setup-2.3.0.exe
+dist\installer\ProgressStudio-Setup-2.3.1.exe
 ```
 
 The script also prints the installer SHA-256.
@@ -296,7 +296,7 @@ The script also prints the installer SHA-256.
 Run:
 
 ```text
-dist\installer\ProgressStudio-Setup-2.3.0.exe
+dist\installer\ProgressStudio-Setup-2.3.1.exe
 ```
 
 Verify:

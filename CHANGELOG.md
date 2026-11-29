@@ -329,6 +329,20 @@ The workbook contains live Excel formulas. Open and save the generated workbook 
 - Confirmed Clear All command with one-step Undo recovery.
 - `README_ROADMAP.md` and `COPILOT.md` for future developers and coding agents.
 
+## [2.3.1] - 2026-11-29
+
+### Fixed
+
+- Align Dashboard SV(t) with the accepted OKD PV-1 calculation.
+- Preserve signed schedule variance and cutoff-date assessment.
+
+### Release
+
+- Update Windows installer to version 2.3.1.
+- Preserve existing installation and desktop shortcut behavior.
+- Native upgrade and Excel acceptance passed.
+- See packaging/windows/WIN_REL_2.md for release evidence.
+
 ## [2.1.3] - 2026-07-29
 
 ### Fixed
