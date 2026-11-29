@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from progress_studio.infrastructure.excel.schedule_variance_workbook import build_schedule_variance
+
 from datetime import date, datetime
 import json
 import re
@@ -584,16 +586,14 @@ def _build_dashboard_sheet(workbook, project_name: str | None = None) -> None:
         'IF(E10<B10,"DELAY "&TEXT(B10-E10,"0.00%"),'
         '"AHEAD "&TEXT(E10-B10,"0.00%")))'
     )
-    # progress!A/B are the authoritative project baseline dates. Convert KPI 3
-    # variance to calendar days across the fixed baseline duration and round to
-    # whole days.
-    time_impact_formula = (
-        f'=ROUND(ABS(E10-B10)*MAX(0,{progress_ref}!$B$2-{progress_ref}!$A$2),0)&" Days"'
+    time_impact_formula = build_schedule_variance(
+        workbook, [row for row, _ in _progress_rows(workbook, progress_ws)],
+        progress_cols, start="'progress'!$A$2" if "project_start" in progress_cols else None,
     )
     _kpi(ws, "B9:D9", "B10:D12", "PLANNED PROGRESS", plan_kpi, LIGHT_BLUE, BLUE, icon="planned")
     _kpi(ws, "E9:G9", "E10:G12", "ACTUAL PROGRESS", actual_kpi, LIGHT_GREEN, GREEN, icon="actual")
     _kpi(ws, "H9:J9", "H10:J12", "SCHEDULE STATUS", schedule_formula, LIGHT_AMBER, AMBER, "General", icon="schedule")
-    _kpi(ws, "K9:M9", "K10:M12", "TIME IMPACT", time_impact_formula, LIGHT_RED, RED, "General", icon="time_impact")
+    _kpi(ws, "K9:M9", "K10:M12", "SV(t) — DAYS", time_impact_formula, LIGHT_RED, RED, "General", icon="time_impact")
 
     # Schedule/Time Impact cards follow the KPI 3 condition visually.
     for target in ("H9:J12", "K9:M12"):

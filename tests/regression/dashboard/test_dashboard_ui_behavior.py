@@ -34,7 +34,7 @@ def test_ms_p19_has_only_four_kpi_cards_and_weekly_monthly_view():
     assert ws["B9"].value == "PLANNED PROGRESS"
     assert ws["E9"].value == "ACTUAL PROGRESS"
     assert ws["H9"].value == "SCHEDULE STATUS"
-    assert ws["K9"].value == "TIME IMPACT"
+    assert ws["K9"].value == "SV(t) — DAYS"
     values = [cell.value for row in ws.iter_rows(min_row=1, max_row=20) for cell in row]
     assert "PROGRESS GAP" not in values
     assert "REPORTING PERIOD" not in values
@@ -67,17 +67,12 @@ def test_ms_p19_kpis_read_stable_progress_sheet_directly():
     assert "Dashboard_Data" not in ws["E10"].value
 
 
-def test_ms_p19_time_impact_uses_project_duration_from_progress_and_rounds_days():
+def test_schedule_variance_uses_live_earned_schedule():
     wb = _workbook()
     build_dashboard(wb)
-    ws = wb[DASHBOARD_SHEET]
-
-    formula = ws["K10"].value
-    assert "ABS(E10-B10)" in formula
-    assert "'progress'!$B$2-'progress'!$A$2" in formula
-    assert formula.startswith("=ROUND(")
-    assert formula.endswith('&" Days"')
-    assert "Dashboard_Data" not in formula
+    assert "ROUNDUP(_KPI1_ES!N6,0)" in wb[DASHBOARD_SHEET]["K10"].value
+    assert wb["_KPI1_ES"]["N6"].value == '=IF(ISNUMBER(N5),N5-Dashboard!$K$5,"")'
+    assert wb["_KPI1_ES"].sheet_state == "veryHidden"
 
 
 def test_ms_p19_chart_and_theme_layout_are_configurable_and_wide():

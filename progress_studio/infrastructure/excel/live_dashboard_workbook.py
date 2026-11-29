@@ -1,6 +1,8 @@
 
 from __future__ import annotations
 
+from progress_studio.infrastructure.excel.schedule_variance_workbook import build_schedule_variance
+
 from collections import OrderedDict
 from datetime import date, datetime
 
@@ -469,20 +471,24 @@ def build_live_dashboard(
         f'=IFERROR(SUMIFS(Dashboard_Data!$L$2:$L${last_data_row},'
         f'Dashboard_Data!$G$2:$G${last_data_row},$K$5),0)'
     )
-    duration_days = max(0, (finish_date - start_date).days) if start_date and finish_date else 0
     schedule_formula = (
         '=IF(ROUND(E10-B10,4)=0,"ON SCHEDULE"&CHAR(10)&"0.00%",'
         'IF(E10<B10,"DELAY"&CHAR(10)&TEXT(E10-B10,"+0.00%;-0.00%;0.00%"),'
         '"AHEAD"&CHAR(10)&TEXT(E10-B10,"+0.00%;-0.00%;0.00%")))'
     )
-    impact_formula = f'=ROUND(ABS(E10-B10)*{duration_days},0)&" Days"'
+    impact_formula = build_schedule_variance(
+        workbook,
+        [i + 2 for i, period in enumerate(dataset.periods)
+         if _as_date(period.reporting_date) in reporting_dates],
+        {"date": 1, "plan": 2, "actual": 3}, scale=100, start=start_date,
+    )
 
     _merge_title(ws, "B8:M8", "KPI SUMMARY", 11)
     _kpi_box(ws, "B9:D9", "B10:D12", "PLANNED PROGRESS", plan_formula, LIGHT_BLUE, BLUE, icon="planned")
     _kpi_box(ws, "E9:G9", "E10:G12", "ACTUAL PROGRESS", actual_formula, LIGHT_GREEN, GREEN, icon="actual")
     _kpi_box(ws, "H9:J9", "H10:J12", "SCHEDULE STATUS", schedule_formula, LIGHT_AMBER, AMBER, "General", icon="schedule")
     ws["H10"].alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-    _kpi_box(ws, "K9:M9", "K10:M12", "TIME IMPACT", impact_formula, LIGHT_RED, RED, "General", icon="time_impact")
+    _kpi_box(ws, "K9:M9", "K10:M12", "SV(t) — DAYS", impact_formula, LIGHT_RED, RED, "General", icon="time_impact")
 
     _merge_title(ws, "B15:M15", "S-CURVE — PLAN VS ACTUAL", 11)
     _style_box(ws, "B16:M34", WHITE)
