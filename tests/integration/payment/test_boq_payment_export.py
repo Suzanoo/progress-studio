@@ -24,13 +24,13 @@ def reviewed(tmp_path,projection=None):
 def test_four_matrices_and_schema(tmp_path):
     result=run();r=reviewed(tmp_path,result);out=tmp_path/'report.xlsx'
     BOQPaymentExportService().export(r,out,acknowledge_revision=True)
-    w=load_workbook(out);assert w.sheetnames==['Percentage','Amount','BOQ Mapping','Activity Mapping','Payment Input','Payment','_BP_Data']
+    w=load_workbook(out);assert w.sheetnames==['Cumulative %','Period %','Cumulative Amount','Period Amount','Percentage','Amount','BOQ Mapping','Activity Mapping','Payment Input','Payment','_BP_Data','_BWR_Plan']
     rows=report_rows(result);n=len(rows);d=w['_BP_Data']
     for mode in range(4):
         for i,row in enumerate(rows):
             for p,v in enumerate(row.values[mode]):assert d.cell(1+mode*n+i,p+1).value==float(v) if v is not None else d.cell(1+mode*n+i,p+1).value=='Unavailable'
     assert d.sheet_state=='hidden' and d.protection.sheet
-    assert not w['Percentage'].protection.sheet and w['Percentage'].freeze_panes=='G8'
+    assert w['Percentage'].protection.sheet and w['Percentage'].freeze_panes=='G8'
     assert w['Percentage']['B3'].value=='Cumulative %';assert w['Amount']['B3'].value=='Cumulative Amount'
     assert len(w['Percentage'].data_validations.dataValidation)==1
     assert 'Payment Trace' not in w.sheetnames
@@ -120,4 +120,3 @@ def test_raw_blank_sentinel_and_all_contributors():
     assert d.cell(start+1,3).value=='[blank]' and d.cell(start+1,4).value==0
     assert d.cell(meta,4).value==2
     w.close()
-

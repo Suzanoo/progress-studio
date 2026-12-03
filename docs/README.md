@@ -14,6 +14,8 @@ This index separates **using the application**, **understanding features**, and 
 | Weekly/Monthly and compact presentation | [Weekly Compact](WEEKLY_COMPACT.md) |
 | Payment Input and Breakdown | [Payment Input](PAYMENT_INPUT.md) · [Payment Breakdown](PAYMENT_BREAKDOWN.md) |
 
+See [Editable BOQ payment plan](BOQ_EDITABLE_PLAN.md) for BWR-1 regularization.
+
 ## Features and reporting contracts
 
 | Topic | Document |

@@ -127,7 +127,7 @@ def test_manual_export_trace_and_immutable_snapshots(tmp_path):
     p=manual((.5,None,-.1));r=reviewed(tmp_path,p);out=tmp_path/'report.xlsx'
     BOQPaymentExportService().export(r,out,acknowledge_revision=True)
     w=load_workbook(out)
-    assert w.sheetnames==['Percentage','Amount','BOQ Mapping','Activity Mapping','Payment Input','Payment','_BP_Data']
+    assert w.sheetnames==['Cumulative %','Period %','Cumulative Amount','Period Amount','Percentage','Amount','BOQ Mapping','Activity Mapping','Payment Input','Payment','_BP_Data','_BWR_Plan']
     assert 'mapped + manual' in w['Amount']['A5'].value
     assert 'BP_ManualIndex' in w.defined_names
     assert any(c.value=='BOQ Requirement Input!K9' for row in w['_BP_Data'] for c in row)

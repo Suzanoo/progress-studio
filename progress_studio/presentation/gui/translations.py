@@ -455,7 +455,7 @@ GUIDE["xw.close"] = ("Close", "ปิด")
 GUIDE.update({'bp2.0': ('Export BOQ Payment Workbook', 'ส่งออก BOQ Payment Workbook'), 'bp2.1': ('Select saved sources. Save current Excel edits before Review.', 'เลือกไฟล์ต้นทางที่บันทึกแล้ว บันทึกการแก้ไข Excel ก่อนตรวจสอบ'), 'bp2.2': ('Saved Project Session', 'Project Session ที่บันทึกแล้ว'), 'bp2.3': ('Current Payment Workbook', 'Payment Workbook ปัจจุบัน'), 'bp2.4': ('Compatible BOQ (optional)', 'BOQ ที่เข้ากันได้ (ไม่บังคับ)'), 'bp2.5': ('I acknowledge the reviewed source revision differences.', 'ยืนยันรับทราบความแตกต่างของรุ่นข้อมูลต้นทางที่ตรวจสอบแล้ว'), 'bp2.6': ('Review sources and diagnostics', 'ตรวจสอบต้นทางและข้อวินิจฉัย'), 'bp2.7': ('Export new .xlsx', 'ส่งออก .xlsx ใหม่'), 'bp2.8': ('Reviewing sources...', 'กำลังตรวจสอบต้นทาง...'), 'bp2.9': ('Building and validating workbook...', 'กำลังสร้างและตรวจสอบ Workbook...'), 'bp2.10': ('No source files were written. Review again before retrying.', 'ไม่มีการเขียนไฟล์ต้นทาง กรุณาตรวจสอบอีกครั้งก่อนลองใหม่'), 'bp2.11': ('Open the report in Excel and press F9 before reading/printing. Sources unchanged.', 'เปิดรายงานใน Excel และกด F9 ก่อนอ่านหรือพิมพ์ ไฟล์ต้นทางไม่เปลี่ยนแปลง'), 'bp2.12': ('Review complete. Read diagnostics before export.', 'ตรวจสอบเสร็จแล้ว อ่านข้อวินิจฉัยก่อนส่งออก'), 'bp2.13': ('Cancellation requested; waiting for safe completion.', 'รับคำขอยกเลิกแล้ว กำลังรอหยุดงานอย่างปลอดภัย'), 'bp2.14': ('Cancel work', 'ยกเลิกงาน')})
 
 GUIDE.update({
-    'bp4.prepare': ('Prepare BOQ Requirements', 'เตรียมข้อมูล Planned Payment ของ BOQ'),
+    'bp4.prepare': ('Prepare Requirements for Unmapped BOQ Items', 'เตรียมแผนเบิกสำหรับรายการ BOQ ที่ยังไม่ Mapping'),
     'bp4.save': ('Prepare new source .xlsx', 'สร้างไฟล์ต้นทาง .xlsx ใหม่'),
     'bp4.next': ('Open the new source workbook, enter signed Period % in BOQ Requirement Input, save, then Export BOQ Payment Workbook using that saved source.', 'เปิดไฟล์ต้นทางใหม่ กรอก Period % ใน BOQ Requirement Input บันทึก แล้วส่งออก BOQ Payment Workbook โดยเลือกไฟล์ที่บันทึกนี้'),
 })
@@ -626,4 +626,12 @@ GUIDE.update({
     'ux2.open': ('Open…', 'เปิด…'),
     'ux2.export': ('Export Mapped Workbook…', 'ส่งออก Workbook ที่จับคู่แล้ว…'),
     'ux2.clear_mappings': ('Clear all mappings…', 'ล้าง Mapping ทั้งหมด…'),
+})
+
+
+GUIDE.update({
+ 'bwr.prepare_help': ('Optional: prepare requirements for BOQ items with no Activity mapping. Skip if not needed; continue with the new source workbook.', 'ทางเลือก: เตรียมแผนเบิกสำหรับรายการ BOQ ที่ไม่มี Mapping กับกิจกรรม ข้ามได้หากไม่ต้องใช้ และใช้ไฟล์ต้นทางใหม่หลังเตรียม'),
+ 'bwr.session_help': ('Saved session (*.progressstudio) containing BOQ mapping and embedded source snapshots.', 'ไฟล์โครงการ (*.progressstudio) ที่บันทึก BOQ Mapping และสำเนาข้อมูลต้นทางไว้'),
+ 'bwr.payment_help': ('Progress workbook (*.xlsx) with Payment Input and rebuilt Payment sheets. Recalculate and save in Excel before review.', 'ไฟล์ Progress (*.xlsx) ที่มีชีต Payment Input และ Payment หลัง Rebuild คำนวณและบันทึกใน Excel ก่อนตรวจสอบ'),
+ 'bwr.boq_help': ('Compatible BOQ workbook (*.xlsx). Leave blank to use the session BOQ snapshot; compatibility checks still apply.', 'ไฟล์ BOQ (*.xlsx) ที่เข้ากันได้ เว้นว่างเพื่อใช้ BOQ ใน session โดยยังต้องผ่านการตรวจสอบความเข้ากันได้'),
 })

@@ -128,6 +128,7 @@ class PaymentFrame(ttk.Frame):
         boq = section(3, tr('pu.boq'))
         bar = horizontal_strip(boq)
         self.boq_workflow = bar
+        ttk.Label(boq, text=tr('bwr.prepare_help'), wraplength=700).pack(fill='x', pady=(0,6))
         ttk.Button(bar, text=tr('bp4.prepare'), command=self._prepare_boq_requirements,
                    **icon_options(bar, 'sheet')).pack(side='left', padx=(0, 6))
         ttk.Label(bar, text=tr('pu.save_excel')).pack(side='left', padx=(0, 10))

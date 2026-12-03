@@ -61,11 +61,13 @@ class BOQPaymentExportService:
             try:
                 if len(review.sources)<2:raise ValueError('Reviewed Payment source is required for snapshots')
                 append_payment_snapshots(wb, review.sources[1][0], review.sources[1][1], cancelled)
+                from progress_studio.infrastructure.excel.boq_editable_plan import regularize
+                regularize(wb, review.projection)
                 check()
                 fd,name=tempfile.mkstemp(prefix='.bp2-',suffix='.xlsx',dir=destination.parent);os.close(fd);temp=Path(name)
                 wb.save(temp)
             finally:wb.close()
-            self.validate(temp)
+            self.validate(temp, editable=True)
             check()
             # Atomic no-clobber publication, including a destination appearing
             # after validation. A winning publication is success, not cancellation.
@@ -75,15 +77,18 @@ class BOQPaymentExportService:
             if temp is not None:temp.unlink(missing_ok=True)
 
     @staticmethod
-    def validate(path):
+    def validate(path, *, editable=False):
         ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
         with ZipFile(path) as z:
             if z.testzip():raise ValueError('Invalid output ZIP')
             names=z.namelist()
             if any('vbaproject' in n.lower() or 'activex' in n.lower() or 'externallinks' in n.lower() for n in names):raise ValueError('Forbidden output dependency')
             root=ET.fromstring(z.read('xl/workbook.xml'));sheets=root.find('s:sheets',ns)
-            if [x.attrib['name'] for x in sheets]!=['Percentage','Amount','BOQ Mapping','Activity Mapping','Payment Input','Payment','_BP_Data']:raise ValueError('Invalid report schema')
-            if sheets[-1].attrib.get('state')!='hidden':raise ValueError('Snapshot must be hidden')
+            legacy=['Percentage','Amount','BOQ Mapping','Activity Mapping','Payment Input','Payment','_BP_Data']
+            modern=['Cumulative %','Period %','Cumulative Amount','Period Amount']+legacy+['_BWR_Plan']
+            actual=[x.attrib['name'] for x in sheets]
+            if actual != modern and (editable or actual != legacy):raise ValueError('Invalid report schema')
+            if next(x for x in sheets if x.attrib['name']=='_BP_Data').attrib.get('state')!='hidden':raise ValueError('Snapshot must be hidden')
             sheet_map=PaymentWorkbookSnapshotter._sheet_map(z)
             data=ET.fromstring(z.read(sheet_map['_BP_Data']))
             if data.find('s:sheetProtection',ns) is None or data.findall('.//s:f',ns):raise ValueError('Invalid snapshot protection/formulas')

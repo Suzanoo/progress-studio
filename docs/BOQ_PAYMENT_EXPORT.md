@@ -1,4 +1,12 @@
-# BP-2 BOQ Payment Workbook Export
+# BOQ Payment Workbook Export
+
+BWR-1 adds four editable-plan/derived primary worksheets. See
+[Editable BOQ payment plan](BOQ_EDITABLE_PLAN.md) for the current export workflow.
+The historical seven-sheet projection layout below is retained as original
+evidence within new exports; it is no longer the complete new-workbook schema.
+Word reports still use their existing source workflow pending BWR-2.
+
+## Accepted projection and snapshot contracts
 
 Status: BP-1 through BP-4 accepted. TR-1 final Mapping correction awaiting acceptance.
 Correction baseline: accepted `8de0103` (consolidated delivery).
