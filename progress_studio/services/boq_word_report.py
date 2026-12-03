@@ -36,6 +36,10 @@ class BOQReportCatalog:
                     self.members[key].append(row.key)
                     key = self.parents[key]
 
+    @property
+    def source_kind(self):
+        return getattr(self.review, 'source_kind', 'Original BOQ Payment Projection')
+
     def select(self, keys):
         keys = set(keys)
         if not keys or keys - self.by_key.keys():
@@ -62,7 +66,7 @@ class BOQReportCatalog:
         return SelectedBOQ(self, tuple(details), len(covered), total, total_flags, known, fractions)
 
     def selection_data(self, keys):
-        return {'schema': 'boq-word-selection-v1',
+        return {'schema': ('boq-adjusted-word-selection-v1' if hasattr(self.review, 'source_kind') else 'boq-word-selection-v1'),
                 'revisions': [h for _, h in self.review.sources],
                 'rows': [r.key for r in self.rows if r.key in keys]}
 
@@ -212,4 +216,5 @@ def export_boq_reports(plan, parent, name, *, acknowledge_revision=False, cancel
     def write(path, cumulative, check):
         render(path, plan, cumulative=cumulative, check_cancel=check)
 
-    return publish_pair(parent, name, 'BOQ_PAYMENT_PLAN_REPORT', write, validate, cancelled)
+    prefix = 'ADJUSTED_BOQ_PAYMENT_PLAN_REPORT' if hasattr(review, 'source_kind') else 'BOQ_PAYMENT_PLAN_REPORT'
+    return publish_pair(parent, name, prefix, write, validate, cancelled)

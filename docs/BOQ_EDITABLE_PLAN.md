@@ -1,5 +1,8 @@
 # BWR-1 — Editable BOQ payment plan
 
+Status: accepted and closed, including Native Windows Excel and final
+presentation acceptance. Stable tag: `bwr1-boq-editable-plan-stable`.
+
 BWR-1 exports an independent BOQ plan revision. Edit blue leaf cells in
 `Cumulative %`, press F9 and save in native Excel. The other primary tabs are
 `Period %`, `Cumulative Amount` and `Period Amount`; they have no view dropdown.
@@ -34,8 +37,9 @@ it is not required for regularization in a new BWR-1 export.
 
 Export always publishes a new file. There is no migration of adjusted plans,
 refresh from rebuilt sources, or writeback to Activity inputs, BOQ or sessions.
-Word reports retain their original session/Payment-source workflow. They DO NOT
-read BWR-1 adjustments until separately authorized BWR-2 work.
+Word reports preserve the original session/Payment-source workflow and offer an
+explicit adjusted source through [BWR-2](BOQ_ADJUSTED_REPORTS.md). The adjusted
+reader validates this saved revision without changing workbook behavior.
 
 Verification: `python -m pytest -q tests/integration/payment/test_boq_editable_plan.py`.
 The calculation proof uses LibreOffice when installed, setting auto calculation

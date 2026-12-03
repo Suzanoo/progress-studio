@@ -11,6 +11,8 @@ def render(path, plan, *, cumulative, check_cancel):
     review = plan.catalog.review
     kind = 'Cumulative' if cumulative else 'Period'
     title = kind + ' BOQ Payment Plan Report'
+    if hasattr(review, 'source_kind'):
+        title += ' — Adjusted Plan'
     doc = Document()
     styles(doc)
     doc.core_properties.title = title
@@ -24,6 +26,11 @@ def render(path, plan, *, cumulative, check_cancel):
     page.set(qn('w:instr'), 'PAGE')
     footer._p.append(page)
     doc.add_paragraph(title, 'Title')
+    doc.add_paragraph('Report source: ' + plan.catalog.source_kind, 'Source note')
+    if hasattr(review, 'source_kind'):
+        doc.add_paragraph('Reviewed adjusted cumulative inputs and saved results; original Mapping remains separate. '
+                          'Cache consistency is verified, but recalculation time cannot be guaranteed. '
+                          'Totals retain signed negative movements and count the full selected scope.', 'Source note')
     doc.add_paragraph(f'{len(plan.details)} selected rows cover {plan.count} of '
                       f'{len(plan.catalog.entries)} BOQ items across {len(review.projection.periods)} periods.')
     doc.add_paragraph(f'Selected basis {display_number(plan.total.amount)}    /    Project BOQ basis '
@@ -38,7 +45,7 @@ def render(path, plan, *, cumulative, check_cancel):
     for source, revision in review.sources:
         doc.add_paragraph(f'{source.name}   /   SHA-256 {revision}', 'Source note')
     for issue in review.projection.diagnostics:
-        if issue.code == 'SourceRevision':
+        if issue.code in ('SourceRevision', 'AdjustedSource'):
             doc.add_paragraph(issue.detail, 'Source note')
     doc.add_heading('Selected BOQ work', 1)
     register = table(doc, ('BOQ work', 'Scope', 'BOQ basis'), (9, 4.5, 4.2))

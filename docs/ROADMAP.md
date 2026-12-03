@@ -4,6 +4,12 @@
 
 [← Product overview](../README.md) · [Documentation index](README.md) · [Open investigations](NEXT_STEPS.md)
 
+BWR status update, 3 December 2026: BWR-0 and BWR-1 are accepted and closed at
+`main @ 64f904f6f8b30058b16bac9ac16593a386e85a3b`, tag
+`bwr1-boq-editable-plan-stable`. [BWR-2 adjusted Word reports](BOQ_ADJUSTED_REPORTS.md)
+are implemented for Coordinator verification and PO acceptance; no Git integration
+or release is claimed. Older unrelated status entries below are unchanged.
+
 ## Accepted and closed
 
 | Area | Milestone | Accepted evidence / reference |

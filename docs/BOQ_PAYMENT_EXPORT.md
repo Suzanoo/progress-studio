@@ -173,7 +173,10 @@ Export a new workbook to obtain the seven-sheet layout. Existing exports retain 
 
 ## BOQ Payment Plan Word reports
 
-In Payment Workspace → BOQ Payment, choose **Word reports…**. Select the saved
+In Payment Workspace → BOQ Payment, choose **Word reports…**. Select **Original
+BOQ Payment Projection** for the following existing workflow. For **Adjusted BOQ
+Payment Plan**, see [BWR-2 source and validation contract](BOQ_ADJUSTED_REPORTS.md).
+Select the saved
 Project Session and Payment Workbook. A compatible BOQ revision is optional.
 Save Excel edits before opening the source. Browse the BOQ tree, or search by
 code or description. Click a row or press Space to toggle selection. Checking a

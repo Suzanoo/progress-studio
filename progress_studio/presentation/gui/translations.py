@@ -635,3 +635,10 @@ GUIDE.update({
  'bwr.payment_help': ('Progress workbook (*.xlsx) with Payment Input and rebuilt Payment sheets. Recalculate and save in Excel before review.', 'ไฟล์ Progress (*.xlsx) ที่มีชีต Payment Input และ Payment หลัง Rebuild คำนวณและบันทึกใน Excel ก่อนตรวจสอบ'),
  'bwr.boq_help': ('Compatible BOQ workbook (*.xlsx). Leave blank to use the session BOQ snapshot; compatibility checks still apply.', 'ไฟล์ BOQ (*.xlsx) ที่เข้ากันได้ เว้นว่างเพื่อใช้ BOQ ใน session โดยยังต้องผ่านการตรวจสอบความเข้ากันได้'),
 })
+
+GUIDE.update({
+    'bwr2.original': ('Original BOQ Payment Projection', 'แผน BOQ จากการคำนวณต้นฉบับ'),
+    'bwr2.adjusted': ('Adjusted BOQ Payment Plan', 'แผน BOQ ที่ปรับแล้ว'),
+    'bwr2.workbook': ('Adjusted BOQ workbook', 'ไฟล์แผน BOQ ที่ปรับแล้ว'),
+    'bwr2.help': ('Select the BWR-1 workbook after editing Cumulative %, recalculating with F9 and saving in Excel. No session or original Payment workbook is needed. Inconsistent saved results must be recalculated and saved again.', 'เลือกไฟล์ BWR-1 หลังปรับ Cumulative % กด F9 และบันทึกใน Excel ไม่ต้องเลือก session หรือไฟล์ Payment ต้นฉบับ หากค่าคำนวณที่บันทึกไม่สอดคล้อง ต้องคำนวณและบันทึกใหม่'),
+})

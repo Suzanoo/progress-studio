@@ -8,6 +8,7 @@ from tkinter.scrolledtext import ScrolledText
 
 from progress_studio.presentation.gui.strings import tr
 from progress_studio.services.boq_payment_export import BOQPaymentExportService
+from progress_studio.services.adjusted_boq_report import AdjustedBOQReportService
 from progress_studio.services.boq_word_report import BOQReportCatalog, display_number, export_boq_reports
 from progress_studio.services.payment_plan_export import ExportCancelled
 
@@ -40,6 +41,8 @@ class BOQWordDialog(tk.Toplevel):
         self.keys = set()
         self.stage = 0
         self.paths = [tk.StringVar(self) for _ in range(3)]
+        self.source_mode = tk.StringVar(self, "original")
+        self.adjusted_path = tk.StringVar(self)
         self.search = tk.StringVar(self)
         self.scope = tk.StringVar(self)
         self.status = tk.StringVar(self)
@@ -75,7 +78,15 @@ class BOQWordDialog(tk.Toplevel):
 
     def source_page(self, page):
         ttk.Label(page, text=tr('bp2.1')).pack(anchor='w', pady=6)
-        fields = ttk.Frame(page)
+        choices = ttk.Frame(page)
+        choices.pack(fill='x', pady=(0, 6))
+        self.source_buttons = []
+        for value, key in (('original','bwr2.original'),('adjusted','bwr2.adjusted')):
+            button = ttk.Radiobutton(choices, text=tr(key), variable=self.source_mode,
+                                     value=value, command=self.source_changed)
+            button.pack(side='left', padx=(0, 12))
+            self.source_buttons.append(button)
+        fields = self.original_fields = ttk.Frame(page)
         fields.pack(fill='x')
         fields.columnconfigure(1, weight=1)
         self.inputs = []
@@ -87,6 +98,34 @@ class BOQWordDialog(tk.Toplevel):
             button.grid(row=i, column=2)
             self.inputs.extend((entry, button))
             self.paths[i].trace_add('write', lambda *_: self.sync())
+        self.adjusted_fields = ttk.Frame(page)
+        self.adjusted_fields.columnconfigure(1, weight=1)
+        ttk.Label(self.adjusted_fields, text=tr('bwr2.workbook')).grid(row=0,column=0,sticky='w')
+        entry=ttk.Entry(self.adjusted_fields,textvariable=self.adjusted_path)
+        entry.grid(row=0,column=1,sticky='ew',padx=5,pady=4)
+        button=ttk.Button(self.adjusted_fields,text=tr('Browse...'),command=self.pick_adjusted)
+        button.grid(row=0,column=2)
+        self.inputs.extend((entry,button))
+        ttk.Label(self.adjusted_fields,text=tr('bwr2.help'),wraplength=750).grid(row=1,column=0,columnspan=3,sticky='w')
+        self.adjusted_path.trace_add('write',lambda *_:self.sync())
+
+    def source_changed(self):
+        self.catalog=self.plan=None
+        self.keys.clear()
+        self.ack.set(False)
+        self.original_fields.pack_forget()
+        self.adjusted_fields.pack_forget()
+        (self.adjusted_fields if self.source_mode.get()=='adjusted' else self.original_fields).pack(fill='x')
+        self.sync()
+
+    def pick_adjusted(self):
+        path=filedialog.askopenfilename(parent=self,filetypes=[('Excel','*.xlsx')])
+        if path:self.adjusted_path.set(path)
+
+    def source_caption(self):
+        key='bwr2.adjusted' if hasattr(self.catalog.review,'source_kind') else 'bwr2.original'
+        return tr(key)+'  ·  '+'  ·  '.join(p.name for p,_ in self.catalog.review.sources)
+
 
     def pick(self, index):
         pattern = '*.progressstudio' if index == 0 else '*.xlsx'
@@ -165,8 +204,10 @@ class BOQWordDialog(tk.Toplevel):
         self.exit_button.configure(text=tr('bp2.14' if busy else 'bpr.close'))
         for widget in self.inputs:
             widget.configure(state='disabled' if busy else 'normal')
+        for widget in self.source_buttons:
+            widget.configure(state='disabled' if busy else 'normal')
         if self.stage == 0:
-            ready = all(v.get().strip() for v in self.paths[:2])
+            ready = bool(self.adjusted_path.get().strip()) if self.source_mode.get()=='adjusted' else all(v.get().strip() for v in self.paths[:2])
             label = 'bpr.next'
         elif self.stage == 1:
             ready = bool(self.keys)
@@ -181,8 +222,12 @@ class BOQWordDialog(tk.Toplevel):
             return
         if self.stage == 0:
             paths = tuple(v.get().strip() for v in self.paths)
+            adjusted=self.source_mode.get()=='adjusted'
+            workbook=self.adjusted_path.get().strip()
             def review():
-                return BOQReportCatalog(BOQPaymentExportService().review(*paths, cancelled=self.cancel.is_set))
+                reviewed=(AdjustedBOQReportService().review(workbook,cancelled=self.cancel.is_set) if adjusted
+                          else BOQPaymentExportService().review(*paths,cancelled=self.cancel.is_set))
+                return BOQReportCatalog(reviewed)
             def loaded(catalog):
                 if self.catalog is None or catalog.review.sources != self.catalog.review.sources:
                     self.keys.clear()
@@ -190,8 +235,7 @@ class BOQWordDialog(tk.Toplevel):
                     self.ack.set(False)
                     self.search.set('')
                 self.catalog = catalog
-                session, payment = catalog.review.sources[:2]
-                self.loaded_source.configure(text=f'{session[0].stem}  ·  {payment[0].name}')
+                self.loaded_source.configure(text=self.source_caption())
                 self.fill_tree()
                 self.show(1)
             self.run(review, loaded, 'bp2.8')
@@ -296,10 +340,9 @@ class BOQWordDialog(tk.Toplevel):
 
     def preview(self):
         index = self.period_box.current()
-        session, payment = self.catalog.review.sources[:2]
         self.plan = replace(self.plan, active_only=self.row_mode.current() == 0)
         heading = self.plan.period_title(index)
-        self.date_label.configure(text=f'{session[0].stem}  ·  {payment[0].name}  ·  {heading}')
+        self.date_label.configure(text=self.source_caption()+'  ·  '+heading)
         self.grid_view.delete(*self.grid_view.get_children())
         page = self.plan.page(index, self.cumulative.get())
         if not page.details:
