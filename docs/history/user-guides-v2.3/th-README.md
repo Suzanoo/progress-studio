@@ -22,12 +22,12 @@ Export Workbook
 
 ## เริ่มอ่านจากตรงนี้
 
-- [เริ่มต้นใช้งานแบบจับมือทำ](QUICK_START.md)
-- [ข้อกำหนด Schedule XML](XML_REQUIREMENTS.md)
-- [ข้อกำหนด BOQ Workbook](BOQ_REQUIREMENTS.md)
-- [วิธี Mapping BOQ](MAPPING_GUIDE.md)
-- [การบันทึก Session และ Export](SESSIONS_EXPORT.md)
-- [การแก้ปัญหา](TROUBLESHOOTING.md)
+- [เริ่มต้นใช้งานแบบจับมือทำ](th-QUICK_START.md)
+- [ข้อกำหนด Schedule XML](th-XML_REQUIREMENTS.md)
+- [ข้อกำหนด BOQ Workbook](th-BOQ_REQUIREMENTS.md)
+- [วิธี Mapping BOQ](th-MAPPING_GUIDE.md)
+- [การบันทึก Session และ Export](th-SESSIONS_EXPORT.md)
+- [การแก้ปัญหา](th-TROUBLESHOOTING.md)
 
 ## กติกาสำคัญ
 

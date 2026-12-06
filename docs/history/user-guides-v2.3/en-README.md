@@ -22,12 +22,12 @@ Open in Microsoft Excel, recalculate, and save
 
 ## Start here
 
-- [Quick Start](QUICK_START.md)
-- [Schedule XML Requirements](XML_REQUIREMENTS.md)
-- [BOQ Workbook Requirements](BOQ_REQUIREMENTS.md)
-- [BOQ Mapping Guide](MAPPING_GUIDE.md)
-- [Sessions and Export](SESSIONS_EXPORT.md)
-- [Troubleshooting](TROUBLESHOOTING.md)
+- [Quick Start](en-QUICK_START.md)
+- [Schedule XML Requirements](en-XML_REQUIREMENTS.md)
+- [BOQ Workbook Requirements](en-BOQ_REQUIREMENTS.md)
+- [BOQ Mapping Guide](en-MAPPING_GUIDE.md)
+- [Sessions and Export](en-SESSIONS_EXPORT.md)
+- [Troubleshooting](en-TROUBLESHOOTING.md)
 
 ## Important rules
 
