@@ -52,7 +52,15 @@ class Ms6AcceptanceTests(unittest.TestCase):
 
     def test_no_subprocess_in_application_package(self):
         for path in (ROOT / "progress_studio").rglob("*.py"):
-            self.assertNotIn("subprocess", path.read_text(encoding="utf-8"), str(path))
+            text = path.read_text(encoding="utf-8")
+            if path.relative_to(ROOT).as_posix() == "progress_studio/presentation/gui/app.py":
+                # REL-2 permits only the exact Finder handoff, never pipeline commands.
+                prefix = 'elif sys.platform == "darwin":\n                '
+                opener = prefix + 'subprocess.run(["/usr/bin/open", str(path.absolute())], check=True)'
+                self.assertEqual(text.count(opener), 1)
+                self.assertEqual(text.count("\nimport subprocess\n"), 1)
+                text = text.replace(opener, "", 1).replace("\nimport subprocess\n", "\n", 1)
+            self.assertNotIn("subprocess", text, str(path))
 
     def test_thai_is_confined_to_presentation_resources(self):
         for path in (ROOT / "progress_studio").rglob("*.py"):

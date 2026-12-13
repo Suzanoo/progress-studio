@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 controlled pilot candidate · 2026-12-09
+
+- Windows x64 per-user setup and Intel Monterey application bundle share the same desktop source. Windows keeps Control shortcuts. macOS uses Command and passes file paths literally to Finder.
+- Includes editable BOQ plans and Original or Adjusted Word reports. The release integration changes no calculation or session format.
+- Separate platform acceptances recorded. See [pilot status](docs/CONTROLLED_PILOT.md) for the remaining common-source gates.
+
 ## Documentation and recent accepted milestones — 2026-11-09
 
 - **DOC-1 (documentation refresh):** reorganized product README, documentation index and roadmap. No application behavior, version number, or public distribution changed.

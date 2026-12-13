@@ -1,7 +1,6 @@
 # Payment Input: Amount and cumulative WBS requirements
 
-PI-1 is implemented for engineering review against `main @ 8156050`.
-Native Windows Excel acceptance and Product Owner acceptance remain pending.
+PI-1 is accepted at `pi1-payment-input-rollup-stable` (3351282).
 BP-1 is accepted. BP-2 export is a separate derived workbook; see [BOQ Payment Export](BOQ_PAYMENT_EXPORT.md).
 
 ## Prepare and edit
@@ -97,6 +96,8 @@ reuses opaque package preservation, validates tables and atomically publishes.
 Failure before publication leaves the original and any existing output intact.
 
 ## BOQ Payment projection boundaries (BP-1/BP-2)
+
+The following describes the original PI-1 design boundary. For current output and editing rules see [BOQ Payment Export](BOQ_PAYMENT_EXPORT.md) and [editable plans](BOQ_EDITABLE_PLAN.md).
 
 Only explicit Mapping Shares establish eligible BOQ-to-Activity relationships.
 Activity Amount alone never implies mapping, including monetary Activities such

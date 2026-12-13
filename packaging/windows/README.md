@@ -12,9 +12,7 @@ dist/
     └── _internal/
 ```
 
-WIN-1 deliberately uses a **one-folder** PyInstaller build. Installer creation,
-code signing, shortcuts, update channels, licensing, and activation are later
-Windows release milestones.
+The **one-folder** payload feeds the per-user installer. Use the [controlled pilot](../../docs/CONTROLLED_PILOT.md) handoff for REL-3. The individual stages below are engineering references.
 
 ## Build on Windows
 

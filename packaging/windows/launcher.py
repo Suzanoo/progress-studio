@@ -22,6 +22,22 @@ def _resource_smoke() -> None:
     from progress_studio.entrypoints import desktop_main  # noqa: F401
     from progress_studio.presentation.gui.app import ProgressStudioDesktopApp  # noqa: F401
 
+    if getattr(sys, "frozen", False):
+        from tkinter import Tk
+        from progress_studio.presentation.gui.translations import GUIDE
+        from progress_studio.config.settings import SETTINGS
+        from progress_studio.version import __version__
+
+        root_window = Tk()
+        try:
+            root_window.withdraw()
+            root_window.update_idletasks()
+            root_window.tk.call("package", "require", "Tk")
+            if SETTINGS.version != __version__ or not all(GUIDE["home.title"]):
+                raise RuntimeError("Packaged desktop identity or translations unavailable")
+        finally:
+            root_window.destroy()
+
     # New Word reports require the bundled python-docx default template.
     Document().save(BytesIO())
 

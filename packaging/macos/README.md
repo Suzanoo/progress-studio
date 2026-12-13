@@ -1,10 +1,7 @@
-# macOS Packaging
+# Intel Mac · Monterey 12.7.6
 
-Reserved for the macOS application bundle configuration.
+Version 2.4.0 uses bundle identifier `com.suzanoo.progressstudio`. The accepted pilot uses ad hoc integrity signing without notarization. The packaging template is staged by engineering in the offline kit. Run **Build-Intel.command from the kit root** only when rebuilding, never from this source directory. The kit root must also contain SHA256SUMS.txt, requirements.lock, wheelhouse, fixtures and packaging/macos. The locked app wheel is specific to this pilot. Regenerate the wheel, lock and manifest together if application inputs change.
 
-Before adding bundle/signing definitions, verify:
+The script checks Intel hardware and Aqua Tk, creates an isolated CPython 3.12 environment, verifies the read-only DMG, checks signature and version, scans every Mach-O for Intel support and runs the mounted proof with Thai-named schedule copies. Only after successful detach and a second digest check does it promote the image. Keep build.log, native-files.txt and installer.sha256.
 
-- the wheel contains all JSON configuration and dashboard icon resources;
-- resource lookup does not depend on the current working directory;
-- Tk/Excel/file-dialog behavior is verified on the supported macOS target;
-- signing/notarization requirements are documented before release.
+See [pilot installation and recovery](../../docs/CONTROLLED_PILOT.md).

@@ -3,7 +3,7 @@ from progress_studio.entrypoints import cli_main, desktop_main
 
 
 def test_package_version_matches_release() -> None:
-    assert __version__ == "2.3.1"
+    assert __version__ == "2.4.0"
 
 
 def test_entrypoints_are_callable() -> None:

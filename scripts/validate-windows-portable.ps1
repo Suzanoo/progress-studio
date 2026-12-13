@@ -77,10 +77,11 @@ $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
 
 try {
     Write-Host "Running packaged executable with Python/venv environment scrubbed..."
+    $ProbeCwd = New-Item -ItemType Directory -Path (Join-Path $WorkRoot "cwd-$Stamp")
     $Process = Start-Process `
         -FilePath $RunExe `
         -ArgumentList "--win1-smoke" `
-        -WorkingDirectory $RunRoot `
+        -WorkingDirectory $ProbeCwd.FullName `
         -PassThru
 
     # Keep the native handle available for ExitCode under Windows PowerShell 5.1.
@@ -94,6 +95,7 @@ try {
     }
 }
 finally {
+    if ($ProbeCwd) { Remove-Item -LiteralPath $ProbeCwd.FullName -ErrorAction SilentlyContinue }
     $env:PATH = $SavedPath
     foreach ($Name in $NamesToClear) {
         $Value = $SavedEnv[$Name]

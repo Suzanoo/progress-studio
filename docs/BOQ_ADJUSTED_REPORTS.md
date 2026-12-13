@@ -1,6 +1,6 @@
 # BWR-2 — Adjusted BOQ Payment Plan Word reports
 
-Status: implemented for Coordinator verification and Product Owner acceptance.
+Status: accepted and integrated at `bwr2-adjusted-boq-word-reports-stable` (4f4aeb2).
 Baseline: `64f904f6f8b30058b16bac9ac16593a386e85a3b`.
 BWR-0 and BWR-1 are accepted and closed; BWR-1 stable reference is
 `bwr1-boq-editable-plan-stable`. This document extends the existing

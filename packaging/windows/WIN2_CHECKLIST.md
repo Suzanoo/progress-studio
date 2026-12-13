@@ -1,5 +1,7 @@
 # WIN-2 Clean-Machine Validation
 
+For [REL-3](../../docs/CONTROLLED_PILOT.md), use the common-source handoff and its offline kit. Earlier preparation instructions below describe individual engineering stages. Retain the existing security policy.
+
 WIN-2 validates the **already-built WIN-1 portable folder** from the point of
 view of a normal Windows user. It does not rebuild the application and does not
 change Progress Studio core behavior.
@@ -10,7 +12,6 @@ Run from the repository root. The portable folder may be anywhere; it does not
 need to live under the repository.
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\scripts\validate-windows-portable.ps1 `
   -PortableFolder "C:\path\to\dist\ProgressStudio"
 ```

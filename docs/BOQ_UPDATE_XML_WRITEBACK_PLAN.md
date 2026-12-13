@@ -5,12 +5,11 @@ Date: 2026-11-01. Reviewed baseline: `main @ 78675f524933b691b0d61485fc347b2bdfe
 
 ## Authority and status
 
-BU-1 and XW-1 are accepted and closed. Current accepted baseline is
+BU-1 and XW-1 are accepted and closed. The XW-1 baseline was
 `main @ c928d59`, tag `xw1-p6-xml-writeback-stable`. Product Owner evidence records
 XW-1 Windows automated verification, real NKC1 proof and native P6 compatibility.
 XW-2 decisions D1–D5 and implementation were authorized on 2026-11-04. XW-2 is
-implemented for engineering handoff; native Windows UX, PO acceptance and Git
-integration remain pending. **XW-3 and BR-0 implementation are unauthorized.**
+accepted at `xw2-desktop-xml-writeback-stable` (8156050). **XW-3 and BR-0 implementation are unauthorized.**
 See [P6 Amount writeback](XML_AMOUNT_WRITEBACK.md) for the engine and Desktop
 workflow contract. Coordinator owns separately authorized Git integration.
 
@@ -208,7 +207,7 @@ Engineering gates: invalid inputs; stale review; cancel/late cancel; output
 collisions/failures; no hidden session dependency; exact values and input bytes;
 existing Create/Mapping/Rebuild/Payment/EV regression. Native gates: Windows
 Desktop usability and one scoped NKC1 workflow; prior XW-1 acceptance remains
-accepted. PO acceptance and Coordinator Git integration are still pending.
+accepted. XW-2 integration is recorded above.
 Deferred: batch/MSP, project selection, merging and broader monetary policies.
 
 ### BR-0 — Structural BOQ identity and reconciliation design (proposed later work)

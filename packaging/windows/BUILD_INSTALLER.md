@@ -1,6 +1,8 @@
 # Build the Windows Installer
 
-This is the repeatable Windows release procedure for Progress Studio 2.3.1.
+For [REL-3](../../docs/CONTROLLED_PILOT.md), use the common-source handoff and its offline kit. Earlier preparation instructions below describe individual engineering stages. Retain the existing security policy.
+
+This is the repeatable Windows release procedure for Progress Studio 2.4.0.
 
 The installer is a wrapper around a **known-good portable build**. Do not build
 an installer from an unvalidated portable folder.
@@ -14,14 +16,7 @@ On the Windows build machine:
 - the Progress Studio source repository;
 - a portable `ProgressStudio` folder that has already passed WIN-1 and WIN-2.
 
-PowerShell may block unsigned local scripts. For the current PowerShell window
-only, use:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-
-This setting disappears when that PowerShell process is closed.
+Use the [REL-1 controlled pilot procedure](REL1_WINDOWS.md) for the 2.4.0 candidate. It includes the pinned dependencies, full suite, previous installer inventory and evidence capture. Follow the workstation’s existing script policy.
 
 ## 2. Build the portable application when needed
 
@@ -110,7 +105,7 @@ Expected output:
 ```text
 dist\
 └─ installer\
-   └─ ProgressStudio-Setup-2.3.1.exe
+   └─ ProgressStudio-Setup-2.4.0.exe
 ```
 
 ## 6. Install / uninstall acceptance

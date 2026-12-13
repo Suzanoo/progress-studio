@@ -1,8 +1,12 @@
 # Progress Studio — Windows Build Guide
 
+For [REL-3](../../docs/CONTROLLED_PILOT.md), use the common-source handoff and its offline kit. Earlier preparation instructions below describe individual engineering stages. Retain the existing security policy.
+
 This guide is the operator-facing, end-to-end procedure for producing and validating a Windows release build of Progress Studio.
 
-For WIN-REL-1 use the [baseline-specific build and acceptance procedure](WIN_REL_1.md).
+For the 2.4.0 controlled pilot, follow the [REL-1 candidate procedure](REL1_WINDOWS.md).
+
+For historical WIN-REL-1 use the [baseline-specific build and acceptance procedure](WIN_REL_1.md).
 
 The packaging pipeline is:
 
@@ -60,8 +64,7 @@ cd C:\Users\Suzanoo\Dev\progress-studio
 Confirm the repository state:
 
 ```powershell
-git switch main
-git pull
+git rev-parse HEAD
 
 git status
 git log -3 --oneline --decorate
@@ -95,15 +98,9 @@ The packaging scripts do not depend on the development virtual environment being
 
 ---
 
-## 4. Allow repository PowerShell scripts for this session
+## 4. Workstation policy
 
-Run:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-
-This changes policy only for the current PowerShell process.
+Use the established local script policy on the build machine. If the policy blocks execution, resolve it with the Coordinator.
 
 ---
 
@@ -282,7 +279,7 @@ WIN-3 BUILD PASS
 Expected installer:
 
 ```text
-dist\installer\ProgressStudio-Setup-2.3.1.exe
+dist\installer\ProgressStudio-Setup-2.4.0.exe
 ```
 
 The script also prints the installer SHA-256.
@@ -296,7 +293,7 @@ The script also prints the installer SHA-256.
 Run:
 
 ```text
-dist\installer\ProgressStudio-Setup-2.3.1.exe
+dist\installer\ProgressStudio-Setup-2.4.0.exe
 ```
 
 Verify:
@@ -351,15 +348,13 @@ For an already prepared Windows build machine, the normal release sequence is:
 ```powershell
 cd C:\Users\Suzanoo\Dev\progress-studio
 
-git switch main
-git pull
+git rev-parse HEAD
 
 git status
 git log -3 --oneline --decorate
 
 .\.venv\Scripts\Activate.ps1
 
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 .\scripts\build-windows-portable.ps1
 

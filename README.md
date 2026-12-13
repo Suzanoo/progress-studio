@@ -16,11 +16,9 @@
 
 ---
 
-## From construction schedule to useful reporting
+**Progress Studio 2.4.0 · Controlled pilot** for Windows x64 and Intel Macs running Monterey 12.7.6. [Installation and verification](docs/CONTROLLED_PILOT.md) · [User workflow](docs/USER_WORKFLOW.md)
 
-Planning teams work in **Oracle Primavera P6** or **Microsoft Project**, but progress reviews often happen in **Excel**. Progress Studio connects those workflows so teams can spend less time rebuilding reporting workbooks by hand.
-
-It is a **desktop application for construction reporting**, not a replacement scheduling system, certified-payment system, or accounting platform.
+Import your construction schedule once. Update progress in Excel, compare plan with actuals, and prepare BOQ payment reports from the same project. Keep the original XML, workbook and project session together.
 
 ## Workflow
 
@@ -62,7 +60,16 @@ The exported BOQ payment workbook is a **separate report**. It is not a replacem
 
 ## Quick start
 
-**Windows desktop:** for an existing authorized portable distribution, extract the complete folder and run `ProgressStudio.exe`. If using an installer, follow its installation wizard. **This README does not claim a new public release or offer an unverified download.**
+Use only the installer supplied for your pilot group. No separate Python installation is needed for the desktop app.
+
+| Platform | Start here |
+| --- | --- |
+| Windows x64 | Close Progress Studio, run the approved setup, then open Progress Studio from Start. |
+| Intel Mac · Monterey 12.7.6 | Open the approved DMG, drag Progress Studio to Applications, eject the disk and open the app from Applications. |
+
+For your first report, open **Create**, choose a P6 or MSP XML file, review the weighting and cutoff, then generate the workbook. Use Excel to recalculate and save edits before generating an adjusted report. See [editable BOQ plans](docs/BOQ_EDITABLE_PLAN.md) and [Original and Adjusted Word reports](docs/BOQ_ADJUSTED_REPORTS.md).
+
+### Developers
 
 **Run from source** (Python 3.10+ with Tkinter):
 
@@ -73,7 +80,7 @@ python -m pip install -e ".[dev]"
 python desktop.py
 ```
 
-See the [Windows build guide](packaging/windows/WINDOWS_BUILD_GUIDE.md) for building distribution artifacts.
+For release engineering see [platform packaging](packaging/README.md).
 
 ## Documentation
 
@@ -90,7 +97,7 @@ Browse the full [documentation index](docs/README.md) or [Changelog](CHANGELOG.m
 
 ## Project status and boundaries
 
-Accepted source milestones include Progress Studio V1/V1.1, Weekly Compact, BOQ Update, XML writeback, Payment Input, and BP-1 through BP-4. See the [Roadmap](docs/ROADMAP.md) for milestone-level status and deferred investigations.
+The Windows and Intel Mac pilots have been accepted separately. REL-3 brings them together for final verification. No public download or Apple Silicon build is offered.
 
 - **XW-DP (two-decimal XML writeback)** is a separately authorized investigation/implementation task; **not claimed as shipped here**.
 - Mini Gantt was **cancelled**. Finance code remains available for compatibility but is hidden from normal V1.1 navigation.
@@ -102,4 +109,4 @@ Accepted source milestones include Progress Studio V1/V1.1, Weekly Compact, BOQ 
 python -m pytest -q
 ```
 
-See [Engineering workflow](docs/ENGINEER_WORKFLOW.md) and [Release checklist](docs/RELEASE_CHECKLIST.md). No new release version is asserted by this documentation refresh.
+See [Engineering workflow](docs/ENGINEER_WORKFLOW.md) and [Release checklist](docs/RELEASE_CHECKLIST.md).

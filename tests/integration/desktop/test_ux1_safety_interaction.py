@@ -75,7 +75,7 @@ def test_mapping_save_failure_has_no_success_and_retains_dirty_state(mapping, mo
     mapping._notify.assert_not_called()
 
 
-def test_boq_native_space_range_clipboard_and_hierarchy(mapping, root):
+def test_boq_native_space_range_clipboard_and_hierarchy(mapping, root, monkeypatch):
     tree = mapping.boq_tree
     assert tree.parent('B1')
     tree.focus_force()
@@ -87,10 +87,36 @@ def test_boq_native_space_range_clipboard_and_hierarchy(mapping, root):
     tree.event_generate('<Shift-Down>')
     root.update()
     assert mapping.store.selected_boq_ids == {'B1', 'B2'}
-    tree.event_generate('<Control-c>')
+    # Treeview.focus(item) selects an item. Keyboard focus is separate.
+    assert tree.focus() == 'B2'
+    assert tree.bind('<Control-c>'), 'Mapping tree has no Ctrl+C binding'
+    if root.focus_get() is not tree:
+        tree.focus_force()
+        root.update()
+    assert root.focus_get() is tree, 'BOQ tree did not acquire keyboard focus'
+
+    # Observe the actual Tk write without replacing the system clipboard.
+    written = []
+    append = mapping.clipboard_append
+
+    def observe(text, *args, **kwargs):
+        result = append(text, *args, **kwargs)
+        written.append(text)
+        return result
+
+    monkeypatch.setattr(mapping, 'clipboard_append', observe)
+    expected = ['B1\tItem 1\t100', 'B2\tItem 2\t100']
+    tree.event_generate('<Control-c>', when='now')
+    assert written, 'Ctrl+C did not complete a clipboard write on the BOQ frame'
+    assert len(written) == 1 and written[0].splitlines() == expected
+    # Check before servicing unrelated queued events and again after Tk settles.
+    # Keep unrelated system clipboard data out of failure reports.
+    def matches_clipboard():
+        return root.clipboard_get().splitlines() == expected
+
+    assert matches_clipboard(), 'System clipboard differs immediately after the BOQ write'
     root.update()
-    copied = root.clipboard_get()
-    assert 'B1\tItem 1\t100' in copied and 'B2\tItem 2\t100' in copied
+    assert matches_clipboard(), 'System clipboard changed during Tk event processing'
 
 
 def test_busy_mapping_rejects_structure_and_selection_commands(mapping):

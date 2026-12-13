@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import queue
+import subprocess
 import sys
 import threading
 import tkinter as tk
@@ -401,6 +402,8 @@ class ProgressStudioDesktopApp(tk.Tk):
             "<Control-f>": "search", "<Delete>": "unmap_selection",
         }
         for sequence, command in routes.items():
+            if sys.platform == "darwin":
+                sequence = sequence.replace("Control-", "Command-")
             self.bind(sequence, lambda event, cmd=command: self._route_command(event, cmd))
         self.bind("<F11>", lambda event: self._route_command(event, "focus"))
         self.bind("<Escape>", lambda event: self._route_command(event, "exit_focus"))
@@ -682,7 +685,7 @@ class ProgressStudioDesktopApp(tk.Tk):
             if sys.platform.startswith("win"):
                 os.startfile(str(path))  # type: ignore[attr-defined]
             elif sys.platform == "darwin":
-                os.system(f'open "{path}"')
+                subprocess.run(["/usr/bin/open", str(path.absolute())], check=True)
             else:
                 os.system(f'xdg-open "{path}"')
         except Exception as exc:

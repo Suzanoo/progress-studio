@@ -86,7 +86,7 @@ def test_windows_installer_build_guide_records_repeatable_process() -> None:
         "build-windows-installer.ps1",
         "Inno Setup 6",
         "ISCC.exe",
-        "ProgressStudio-Setup-2.3.1.exe",
+        "ProgressStudio-Setup-2.4.0.exe",
         "SHA-256",
     ):
         assert phrase in text

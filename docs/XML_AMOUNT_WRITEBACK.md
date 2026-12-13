@@ -3,8 +3,7 @@
 Status: XW-1 accepted, integrated and closed at `main @ c928d59`, tag
 `xw1-p6-xml-writeback-stable`. Product Owner evidence records Windows automated
 verification, real NKC1 proof and native Primavera P6 compatibility acceptance.
-XW-2 Desktop integration is implemented for engineering handoff; its native
-Windows usability, Product Owner Acceptance and Git integration remain pending.
+XW-2 Desktop integration is accepted at `xw2-desktop-xml-writeback-stable` (8156050).
 X1–X5 are accepted in [the initiative plan](BOQ_UPDATE_XML_WRITEBACK_PLAN.md).
 
 ## Desktop operation — XW-2

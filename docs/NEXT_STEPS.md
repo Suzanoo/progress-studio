@@ -33,17 +33,8 @@ or automatic overwrite policy has been approved.
 
 ## BOQ Update and XML Amount Writeback
 
-Product directions are accepted. BU-1 alone was authorized against `main @ 273636b`
-and is implemented for engineering handoff. B1/B2 are accepted for BOQ only.
-See the [initiative plan](BOQ_UPDATE_XML_WRITEBACK_PLAN.md) for decisions and
-[Roadmap](ROADMAP.md) for status. Next: review the BU-1 engineering package,
-complete native Desktop/Excel gates, then obtain PO acceptance and separately
-authorized Coordinator integration. XW-1, XW-2 and BR-0 remain unauthorized.
-XML monetary/source/milestone/formula/target decisions remain open.
+BU-1, XW-1 and XW-2 are integrated. See the [initiative plan](BOQ_UPDATE_XML_WRITEBACK_PLAN.md) for accepted decisions and the [Roadmap](ROADMAP.md) for open work. XW-3 and BR-0 remain outside the approved implementation.
 
 ## Boundary
 
-NS-1/NS-2 remain future investigation questions. The initiative above has accepted
-product direction with implementation authorization limited to BU-1. These notes are not
-implementation authorization, acceptance criteria, or a change to current
-Weight Selection / Rebuild contracts.
+NS-1 and NS-2 remain investigation questions. These notes do not authorize implementation or change the Weight Selection or Rebuild contracts.

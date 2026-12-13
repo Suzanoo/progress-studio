@@ -1,6 +1,8 @@
 param(
     [string]$PortableFolder = "",
     [string]$InnoCompiler = "",
+    [string]$PreviousInstall = "",
+    [string]$Python = "python",
     [switch]$SkipPortableProbe
 )
 
@@ -55,12 +57,35 @@ $CompileDir = Join-Path $InstallerOut ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $CompileDir | Out-Null
 try {
     Write-Host "Compiling installer..."
-    & $InnoCompiler "/DPortablePayload=$PortableFolder" "/O$CompileDir" "$RepoRoot\packaging\windows\ProgressStudio.iss"
+    $ExtraDefines = @()
+    if ($PreviousInstall) {
+        $Cleanup = Join-Path $CompileDir "old-files.iss"
+        & $Python "$RepoRoot\packaging\windows\upgrade_files.py" $PreviousInstall $PortableFolder $Cleanup
+        if ($LASTEXITCODE -ne 0) { throw "Could not inventory prior payload." }
+        $ExtraDefines += "/DVerifiedOldFiles=$Cleanup"
+    }
+    $Info = (Get-Item -LiteralPath $Exe).VersionInfo
+    $Definition = Select-String -LiteralPath "$RepoRoot/packaging/windows/ProgressStudio.iss" -Pattern '^#define MyAppVersion "([0-9]+\.[0-9]+\.[0-9]+)"$'
+    if (@($Definition).Count -ne 1) { throw "Expected one installer version definition." }
+    $Expected = $Definition.Matches[0].Groups[1].Value
+    if ($Info.FileVersion -ne $Expected -or $Info.ProductVersion -ne $Expected) {
+        throw "Portable executable version mismatch."
+    }
+    & $InnoCompiler @ExtraDefines "/DPortablePayload=$PortableFolder" "/O$CompileDir" "$RepoRoot\packaging\windows\ProgressStudio.iss"
     if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with exit code $LASTEXITCODE." }
 
     $Outputs = @(Get-ChildItem -LiteralPath $CompileDir -File -Filter "ProgressStudio-Setup-*.exe")
     if ($Outputs.Count -ne 1 -or $Outputs[0].Length -eq 0) {
         throw "Expected one non-empty installer in $CompileDir."
+    }
+    $SetupInfo = $Outputs[0].VersionInfo
+    $FileNumber = '{0}.{1}.{2}.{3}' -f $SetupInfo.FileMajorPart, $SetupInfo.FileMinorPart, $SetupInfo.FileBuildPart, $SetupInfo.FilePrivatePart
+    $ProductNumber = '{0}.{1}.{2}.{3}' -f $SetupInfo.ProductMajorPart, $SetupInfo.ProductMinorPart, $SetupInfo.ProductBuildPart, $SetupInfo.ProductPrivatePart
+    if ($Outputs[0].Name -ne "ProgressStudio-Setup-$Expected.exe" -or
+        ([string]$SetupInfo.ProductVersion).TrimEnd(' ') -ne $Expected -or
+        ([string]$SetupInfo.FileVersion).TrimEnd(' ') -ne $Expected -or
+        $FileNumber -ne "$Expected.0" -or $ProductNumber -ne "$Expected.0") {
+        throw "Unexpected setup identity: $($Outputs[0].Name), FileVersion=[$($SetupInfo.FileVersion)] ($FileNumber), ProductVersion=[$($SetupInfo.ProductVersion)] ($ProductNumber); expected $Expected."
     }
     $InstallerPath = Join-Path $InstallerOut $Outputs[0].Name
     Move-Item -LiteralPath $Outputs[0].FullName -Destination $InstallerPath -Force

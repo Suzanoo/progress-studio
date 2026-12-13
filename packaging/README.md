@@ -1,8 +1,8 @@
-# Packaging
+# Platform packaging
 
-Packaging definitions live here. CL-2D only establishes the packaging boundary; it does not create platform installers.
+[Controlled pilot status](../docs/CONTROLLED_PILOT.md) · [Release checklist](../docs/RELEASE_CHECKLIST.md)
 
-- `windows/` — future Windows executable/installer configuration.
-- `macos/` — future macOS app bundle/signing/notarization configuration.
+- [Windows x64](windows/README.md) uses a one-folder PyInstaller payload and per-user Inno Setup.
+- [Intel Monterey](macos/README.md) uses a PyInstaller application bundle and a read-only disk image.
 
-Production builds must be created from a clean repository and must pass the package-content smoke check before platform-specific packaging.
+Keep wheels, builds, evidence and installers outside the source archive. Run the wheel resource check before packaging. Match runtime versions and inputs against the reviewed manifest.

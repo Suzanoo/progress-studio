@@ -4,11 +4,11 @@ BWR-1 adds four editable-plan/derived primary worksheets. See
 [Editable BOQ payment plan](BOQ_EDITABLE_PLAN.md) for the current export workflow.
 The historical seven-sheet projection layout below is retained as original
 evidence within new exports; it is no longer the complete new-workbook schema.
-Word reports still use their existing source workflow pending BWR-2.
+Word reports can use [Original or Adjusted plans](BOQ_ADJUSTED_REPORTS.md).
 
 ## Accepted projection and snapshot contracts
 
-Status: BP-1 through BP-4 accepted. TR-1 final Mapping correction awaiting acceptance.
+Status: BP-1 through BP-4 accepted. TR-1 integrated at `tr1-mapping-allocation-stable` (865bba3).
 Correction baseline: accepted `8de0103` (consolidated delivery).
 
 In Payment, choose **Export BOQ Payment Workbook**. Select a saved Project Session,
@@ -169,7 +169,7 @@ BOQ Mapping and Activity Mapping each have an independent B2 selector. Select an
 
 BOQ Mapping row 7 shows total share and allocated Amount. Partial mapping uses only the saved shares. Activity Mapping row 7 shows only the total Amount, because each share has its own BOQ basis. Missing or invalid monetary bases make affected allocations and their totals unavailable. Where there are no saved relationships the allocation total is zero and the status explains the empty list. Manual BOQ requirements do not create relationships. The lookup ranges include the complete fan-out of the selected identity.
 
-Export a new workbook to obtain the seven-sheet layout. Existing exports retain their saved layout. The Amount diagnostics link opens an appendix outside the normal report print area. Source diagnostics and mapped/manual subtotals can be inspected there without selecting a period.
+Export a new workbook for the current layout, which retains the seven projection sheets alongside the editable plan and its supporting data. Existing exports retain their saved layout. The Amount diagnostics link opens an appendix outside the normal report print area. Source diagnostics and mapped/manual subtotals can be inspected there without selecting a period.
 
 ## BOQ Payment Plan Word reports
 

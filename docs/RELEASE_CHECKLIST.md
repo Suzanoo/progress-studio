@@ -1,5 +1,7 @@
 # Progress Studio Release Checklist
 
+For the [controlled pilot](CONTROLLED_PILOT.md), record the source manifest, exact artifact hashes and acceptance separately from later Git and publication decisions. Keep historical acceptance evidence distinct from new builds.
+
 This checklist is for Release Candidate / production builds. It intentionally does not carry an old fixed version number.
 
 ## Source / Git

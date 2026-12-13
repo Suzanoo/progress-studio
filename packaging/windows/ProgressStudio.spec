@@ -58,6 +58,7 @@ exe = EXE(
     exclude_binaries=True,
     name="ProgressStudio",
     icon=str(BRAND_ICON),
+    version=str(SPEC_DIR / "version_info.txt"),
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

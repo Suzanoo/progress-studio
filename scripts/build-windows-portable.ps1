@@ -1,5 +1,6 @@
 param(
     [string]$Python = "python",
+    [string]$Wheelhouse = "",
     [switch]$SkipTests,
     [switch]$KeepBuildVenv
 )
@@ -40,7 +41,15 @@ if (-not (Test-Path $BuildPython)) { throw "Build Python was not created: $Build
 
 try {
     Write-Host "Installing build + test dependencies inside isolated environment..."
-    & $BuildPython -m pip install --disable-pip-version-check -e ".[build,dev]"
+    if ($Wheelhouse) {
+        $Lock = Join-Path $RepoRoot "packaging/windows/requirements-cp312-win64.lock"
+        & $BuildPython -m pip install --no-index --find-links $Wheelhouse '--only-binary=:all:' --require-hashes -r $Lock
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        & $BuildPython -m pip install --no-index --no-build-isolation --no-deps -e ".[build,dev]"
+    }
+    else {
+        & $BuildPython -m pip install --disable-pip-version-check -e ".[build,dev]"
+    }
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     if (-not $SkipTests) {

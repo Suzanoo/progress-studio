@@ -54,12 +54,14 @@ Finance remains hidden from normal V1.1 navigation. These engineering references
 
 ## Release and packaging
 
+- [2.4.0 controlled pilot](CONTROLLED_PILOT.md) covers supported machines, installer identity, rollback and release gates.
+
 - [Release checklist](RELEASE_CHECKLIST.md) covers verification gates. The [pre-production freeze](PR1_PRE_PRODUCTION_FREEZE.md) records its scope and exit criteria.
 - [Windows packaging](../packaging/windows/README.md) and the [portable build contract](WIN1_WINDOWS_PORTABLE_BUILD.md) describe the distribution layout.
 - [Windows build guide](../packaging/windows/WINDOWS_BUILD_GUIDE.md) and [installer build procedure](../packaging/windows/BUILD_INSTALLER.md) cover the build steps.
 - [Portable validation](../packaging/windows/WIN2_CHECKLIST.md) and [installer acceptance](../packaging/windows/WIN3_CHECKLIST.md) cover clean-machine and installation checks.
 - [WIN-REL-1 procedure](../packaging/windows/WIN_REL_1.md) and [WIN-REL-2 record](../packaging/windows/WIN_REL_2.md) document the respective Windows builds.
-- [macOS packaging notes](../packaging/macos/README.md) describe the reserved bundle directory and checks before adding bundle or signing definitions.
+- [macOS packaging notes](../packaging/macos/README.md) describe the Intel build kit, mounted checks and trust limits.
 
 ## Regression references
 

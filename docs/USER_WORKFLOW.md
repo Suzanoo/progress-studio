@@ -258,7 +258,7 @@ processing paths applying shared protection. Custom passwords are not a V1.1 fea
 
 ## BU-1: update BOQ Amounts in a Mapping project
 
-Engineering handoff; native Desktop/Excel and PO acceptance pending.
+Use this workflow when the BOQ structure is unchanged and only amounts need to be refreshed.
 
 1. Open the existing saved Mapping project. In Excel, recalculate and Save the
    revised BOQ first, then select **Update BOQ Amounts...** in Mapping.
@@ -303,5 +303,4 @@ formulas in Excel and Save when applicable, then Review Amounts and warnings.
 Export XML opens Save for a new file; inputs and existing outputs are never
 overwritten. Import the new file into P6 separately. See the
 [writeback workflow](XML_AMOUNT_WRITEBACK.md#desktop-operation--xw-2) for review,
-formula-cache limitations, cancellation and recovery. XW-2 native UX/PO acceptance
-is pending; XW-1 compatibility acceptance remains accepted.
+formula-cache limitations, cancellation and recovery. The accepted XW-2 desktop workflow uses the XW-1 writeback engine.

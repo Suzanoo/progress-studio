@@ -1,5 +1,7 @@
 # Progress Studio Architecture
 
+The desktop boundary permits one macOS process call in `ProgressStudioDesktopApp._open_path`. It sends one absolute path to `/usr/bin/open` without a shell. Pipeline stages still run in process. Windows retains `os.startfile`.
+
 This file is the technical source of truth for current Progress Studio
 ownership boundaries. Historical milestone documents under
 `history/` describe how the product reached this architecture but

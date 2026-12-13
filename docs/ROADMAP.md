@@ -1,14 +1,12 @@
 # Progress Studio — Roadmap and milestone status
 
-**Documentation synchronization:** 2026-11-09. **Reference:** accepted `main @ 15d8568` (BP-4 UI refinement). This is a source/documentation status record, **not** a claim that a new installer or public release was published. Accepted PO evidence and milestone tags remain authoritative; the current HEAD must be verified before integration.
+[Product overview](../README.md) · [Documentation index](README.md) · [Open investigations](NEXT_STEPS.md)
 
-[← Product overview](../README.md) · [Documentation index](README.md) · [Open investigations](NEXT_STEPS.md)
+## 2.4.0 controlled pilot · 9 December 2026
 
-BWR status update, 3 December 2026: BWR-0 and BWR-1 are accepted and closed at
-`main @ 64f904f6f8b30058b16bac9ac16593a386e85a3b`, tag
-`bwr1-boq-editable-plan-stable`. [BWR-2 adjusted Word reports](BOQ_ADJUSTED_REPORTS.md)
-are implemented for Coordinator verification and PO acceptance; no Git integration
-or release is claimed. Older unrelated status entries below are unchanged.
+DOC-1 baseline `cd8e05c`. REL-1 Windows x64 and REL-2 Intel Monterey accepted individually. [REL-3](CONTROLLED_PILOT.md) is under final verification. There is no public release.
+
+BWR-1 editable BOQ plans and [BWR-2 adjusted Word reports](BOQ_ADJUSTED_REPORTS.md) are integrated. BWR-2 stable tag `bwr2-adjusted-boq-word-reports-stable` points to `4f4aeb2`.
 
 ## Accepted and closed
 
@@ -31,7 +29,7 @@ The accepted BP-4 workflow is **Prepare BOQ Requirements → BOQ Requirement Inp
 
 | Topic | Status / boundary |
 | --- | --- |
-| **Payment Plan Report** | PR-0 accepted. [PR-1 foundation](PAYMENT_PLAN_REPORT.md) integrated on the feature branch. PR-2 accepted on Windows. PR-3 paired Word export submitted for operational acceptance. PO-approved deferrals: PR-I01 revision-aware restore, PR-I02 Amount-First compatibility and PR-I03 formula-source compatibility. WF-1 and WF-2 deferred. |
+| **Payment Plan Report** | [Payment Plan Report](PAYMENT_PLAN_REPORT.md) is integrated at `payment-plan-report-v1-stable`. PO-approved deferrals: PR-I01 revision-aware restore, PR-I02 Amount-First compatibility and PR-I03 formula-source compatibility. WF-1 and WF-2 deferred. |
 | **XW-DP — XML Decimal Precision** | PO approved two-decimal XML output direction; implementation and regression acceptance **not completed**. Do not claim shipped. |
 | **Weekly Compact scrolling performance** | Investigation/proof requested; no accepted production change established in this status record. Preserve accepted visuals and live behavior. |
 | **NS-1 — Rebuild weight-basis conversion** | Open investigation question; no automatic conversion authorized. |

@@ -1,14 +1,17 @@
 # WIN-3 Windows Installer Acceptance
 
+For [REL-3](../../docs/CONTROLLED_PILOT.md), use the common-source handoff and its offline kit. Earlier preparation instructions below describe individual engineering stages. Retain the existing security policy.
+
 WIN-3 wraps the already validated WIN-1/WIN-2 portable payload. The installer must
 not change Progress Studio workbook behavior.
+
+For the 2.4.0 controlled pilot use the [REL-1 candidate procedure](REL1_WINDOWS.md), including the previous payload inventory.
 
 ## Build
 
 Install Inno Setup 6 on the Windows build machine, then from the repository root:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\scripts\build-windows-installer.ps1 `
   -PortableFolder "C:\path\to\known-good\ProgressStudio"
 ```
@@ -18,7 +21,7 @@ The script re-runs the WIN-2 isolation probe before packaging unless
 
 ## Install acceptance
 
-Run `dist\installer\ProgressStudio-Setup-2.3.1.exe`.
+Run `dist\installer\ProgressStudio-Setup-2.4.0.exe`.
 
 Verify:
 
